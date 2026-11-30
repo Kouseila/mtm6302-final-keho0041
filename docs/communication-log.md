@@ -29,3 +29,15 @@ The client responded on November 24, 2026, at approximately 3:00 PM, 10 minutes 
 ## Outstanding Questions
 
 Waiting for client clarification before finalizing optional features.
+
+## Milestone 3 - Client Communication
+
+Date: November 30, 2026
+Client: Anais
+
+I contacted my client to share my progress on the
+My Movie Watchlist prototype. I explained that the
+responsive interface was completed and asked for
+feedback about the design.
+
+Response: Pending.

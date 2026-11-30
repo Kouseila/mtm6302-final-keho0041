@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Movie Watchlist</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>My Movie Watchlist</h1>
+        <p>Keep track of the movies you want to watch.</p>
+    </header>
+
+    <main class="container">
+
+        <!-- F1: Add a movie -->
+        <section class="add-section">
+            <h2>Add a Movie</h2>
+
+            <form id="movie-form">
+                <label for="movie-title">Movie Title</label>
+
+                <div class="form-group">
+                    <input type="text" id="movie-title"
+                        placeholder="Enter a movie title"
+                        aria-describedby="feedback" required>
+
+                    <button type="submit" class="add-btn">
+                        Add Movie
+                    </button>
+                </div>
+            </form>
+
+            <p id="feedback" class="feedback" role="status"></p>
+
+            <p class="success-message" hidden>
+                Movie added successfully.
+            </p>
+
+            <p class="error-message" hidden>
+                This movie is already on your list.
+            </p>
+        </section>
+
+        <section class="watchlist-section">
+
+            <h2>My Watchlist</h2>
+
+            <!-- F3: Filter movies -->
+            <div class="filters" role="group" aria-label="Filter movies">
+                <button type="button" class="filter-btn active"
+                    data-filter="all" aria-pressed="true">All</button>
+
+                <button type="button" class="filter-btn"
+                    data-filter="to-watch" aria-pressed="false">To Watch</button>
+
+                <button type="button" class="filter-btn"
+                    data-filter="watched" aria-pressed="false">Watched</button>
+            </div>
+
+            <!-- F2 and F4: Update and remove movies -->
+            <ul id="movie-list" class="movie-list">
+
+                <li class="movie-item" data-id="1">
+                    <div class="movie-info">
+                        <h3>Finding Nemo</h3>
+                        <span class="status to-watch">To Watch</span>
+                    </div>
+
+                    <div class="movie-actions">
+                        <label>
+                            <input type="checkbox" class="watched-checkbox">
+                            Watched
+                        </label>
+
+                        <button type="button" class="remove-btn"
+                            aria-label="Remove Finding Nemo">
+                            Remove
+                        </button>
+                    </div>
+                </li>
+
+                <li class="movie-item" data-id="2">
+                    <div class="movie-info">
+                        <h3>Interstellar</h3>
+                        <span class="status watched">Watched</span>
+                    </div>
+
+                    <div class="movie-actions">
+                        <label>
+                            <input type="checkbox" class="watched-checkbox" checked>
+                            Watched
+                        </label>
+
+                        <button type="button" class="remove-btn"
+                            aria-label="Remove Interstellar">
+                            Remove
+                        </button>
+                    </div>
+                </li>
+
+                <li class="movie-item" data-id="3">
+                    <div class="movie-info">
+                        <h3>Inside Out</h3>
+                        <span class="status to-watch">To Watch</span>
+                    </div>
+
+                    <div class="movie-actions">
+                        <label>
+                            <input type="checkbox" class="watched-checkbox">
+                            Watched
+                        </label>
+
+                        <button type="button" class="remove-btn"
+                            aria-label="Remove Inside Out">
+                            Remove
+                        </button>
+                    </div>
+                </li>
+
+            </ul>
+
+            <!-- Empty state -->
+            <p id="empty-message" class="empty-message" hidden>
+                No movies yet. Add your first movie!
+            </p>
+
+            <!-- F4: Clear all movies -->
+            <button type="button" id="clear-list" class="clear-btn">
+                Clear List
+            </button>
+
+        </section>
+
+        <!-- Confirmation state -->
+        <dialog id="confirm-dialog" aria-labelledby="confirm-title">
+            <h2 id="confirm-title">Remove all movies?</h2>
+            <p>This cannot be undone.</p>
+
+            <div class="dialog-actions">
+                <button type="button" id="cancel-btn">Cancel</button>
+                <button type="button" id="confirm-btn">Confirm</button>
+            </div>
+        </dialog>
+<!-- Additional planned feedback states -->
+<template id="feedback-states">
+    <p class="feedback error">
+        Please enter a movie title.
+    </p>
+
+    <p class="empty-message">
+        No movies to watch.
+    </p>
+
+    <p class="empty-message">
+        No watched movies yet.
+    </p>
+
+    <p class="feedback error">
+        Your changes could not be saved.
+        They may be lost when you refresh.
+    </p>
+</template>
+    </main>
+
+    <footer>
+        <p>My Movie Watchlist | MTM6302</p>
+        <p>Milestone 3 – Interface Prototype</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,377 @@
+/* General styles */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f6f9;
+    color: #1e293b;
+    line-height: 1.6;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* Header */
+
+header {
+    background-color: #172554;
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 32px;
+}
+
+header p {
+    margin: 8px 0 0;
+    color: #dbeafe;
+}
+
+/* Main container */
+
+.container {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.add-section,
+.watchlist-section {
+    background-color: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+h2 {
+    margin-top: 0;
+    font-size: 22px;
+}
+
+/* Add movie form */
+
+label {
+    font-weight: 500;
+}
+
+.form-group {
+    display: flex;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+#movie-title {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #94a3b8;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+/* Buttons */
+
+button {
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.add-btn {
+    background-color: #2563eb;
+    color: white;
+}
+
+.add-btn:hover {
+    background-color: #1d4ed8;
+}
+
+/* Movie filters */
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.filter-btn {
+    background-color: #e2e8f0;
+    color: #334155;
+}
+
+.filter-btn:hover {
+    background-color: #cbd5e1;
+}
+
+.filter-btn.active {
+    background-color: #2563eb;
+    color: white;
+}
+
+/* Movie list */
+
+.movie-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.movie-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.movie-info {
+    min-width: 0;
+}
+
+.movie-info h3 {
+    margin: 0 0 5px;
+    font-size: 18px;
+    overflow-wrap: anywhere;
+}
+
+/* Movie status */
+
+.status {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+}
+
+.to-watch {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.watched {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+/* Movie actions */
+
+.movie-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.movie-actions label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.watched-checkbox {
+    width: 18px;
+    height: 18px;
+    accent-color: #2563eb;
+    cursor: pointer;
+}
+
+.remove-btn {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+
+.remove-btn:hover {
+    background-color: #fecaca;
+}
+
+/* Clear list */
+
+.clear-btn {
+    width: 100%;
+    margin-top: 25px;
+    background-color: #b91c1c;
+    color: white;
+}
+
+.clear-btn:hover {
+    background-color: #991b1b;
+}
+
+button:disabled {
+    background-color: #e2e8f0;
+    color: #64748b;
+    cursor: not-allowed;
+}
+
+/* Feedback and interface states */
+
+.feedback:empty {
+    display: none;
+}
+
+.success-message,
+.feedback.success {
+    background-color: #dcfce7;
+    color: #166534;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 0;
+}
+
+.error-message,
+.feedback.error {
+    background-color: #fee2e2;
+    color: #b91c1c;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 0;
+}
+
+.empty-message {
+    text-align: center;
+    color: #475569;
+    padding: 30px 15px;
+    background-color: #f8fafc;
+    border-radius: 8px;
+}
+
+/* Confirmation dialog */
+
+dialog {
+    width: 90%;
+    max-width: 400px;
+    padding: 25px;
+    border: none;
+    border-radius: 12px;
+    color: #1e293b;
+}
+
+dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+#cancel-btn {
+    background-color: #e2e8f0;
+    color: #334155;
+}
+
+#confirm-btn {
+    background-color: #b91c1c;
+    color: white;
+}
+
+/* Keyboard accessibility */
+
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 3px;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    background-color: #172554;
+    color: white;
+    padding: 20px;
+    font-size: 14px;
+}
+
+footer p {
+    margin: 5px 0;
+}
+
+/* Mobile responsive layout */
+
+@media screen and (max-width: 600px) {
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    .container {
+        margin: 20px auto;
+        padding: 0 15px;
+    }
+
+    .add-section,
+    .watchlist-section {
+        padding: 18px;
+    }
+
+    .form-group {
+        flex-direction: column;
+    }
+
+    .add-btn {
+        width: 100%;
+    }
+
+    .filter-btn {
+        flex: 1;
+        padding: 10px;
+    }
+
+    .movie-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .movie-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+}
+body {
+    background-color: #ffffff;
+}
+
+header,
+footer {
+    background-color: #4c1d95;
+}
+
+.add-btn,
+.filter-btn.active {
+    background-color: #7c3aed;
+}
+
+.add-btn:hover,
+.filter-btn.active:hover {
+    background-color: #6d28d9;
+}
+
+.watched-checkbox {
+    accent-color: #7c3aed;
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline-color: #7c3aed;
+}

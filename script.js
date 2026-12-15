@@ -1,138 +1,300 @@
-// My Movie Watchlist
-// Milestone 3 - JavaScript Implementation Plan
+
+ // My Movie Watchlist
 // Developer: Kouseila Kehoul
 
-// 1. DATA STRUCTURE
-// Create an array to store movie objects.
-// Each movie contains:
-// - id: unique identifier
-// - title: movie title
-// - watched: true or false
+// DOM elements
+const movieForm = document.querySelector("#movie-form");
+const movieTitle = document.querySelector("#movie-title");
+const movieList = document.querySelector("#movie-list");
+const feedback = document.querySelector("#feedback");
+const emptyMessage = document.querySelector("#empty-message");
+const filterButtons = document.querySelectorAll(".filter-btn");
+const clearButton = document.querySelector("#clear-list");
+const confirmDialog = document.querySelector("#confirm-dialog");
+const cancelButton = document.querySelector("#cancel-btn");
+const confirmButton = document.querySelector("#confirm-btn");
 
-// Create a variable for the current filter.
-// Default filter: "all".
+// Application data
+const storageKey = "mtm6302-movie-watchlist";
 
-// Local Storage key: mtm6302-movie-watchlist
+let movies = [];
+let currentFilter = "all";
 
+// Display feedback
+function showFeedback(message, type = "success") {
+    feedback.textContent = message;
+    feedback.className = `feedback ${type}`;
+    feedback.style.color = type === "error" ? "#b91c1c" : "#166534";
+}
 
-// 2. DOM ELEMENTS
-// Select the movie form and title input.
-// Select the movie list container.
-// Select the filter buttons.
-// Select the Clear List button.
-// Select the success and error messages.
-// Select the confirmation dialog.
-// Select the Cancel and Confirm buttons.
+// Save movies
+function saveMovies() {
+    try {
+        localStorage.setItem(storageKey, JSON.stringify(movies));
+        return true;
+    } catch (error) {
+        showFeedback("Your changes could not be saved.", "error");
+        return false;
+    }
+}
 
+// Restore saved movies
+function loadMovies() {
+    try {
+        const savedMovies = localStorage.getItem(storageKey);
 
-// 3. INITIALIZATION
-// When the page loads:
-// Retrieve saved movies from Local Storage.
-// Convert the saved JSON into an array.
-// If no saved data exists, use an empty array.
-// If saved data is invalid, handle the error.
-// Render the movie list.
-// Update the empty state and button availability.
+        if (savedMovies !== null) {
+            const data = JSON.parse(savedMovies);
 
+            if (!Array.isArray(data) || !data.every(movie =>
+                movie &&
+                typeof movie.id === "string" &&
+                typeof movie.title === "string" &&
+                typeof movie.watched === "boolean"
+            )) {
+                throw new Error("Invalid saved data");
+            }
 
-// 4. F1 - ADD A MOVIE
-// Listen for the form submit event.
-// Prevent the default form submission.
-// Read and trim the movie title.
-// Check if the title is empty.
-// Check for duplicate titles, ignoring capitalization.
-// If invalid, display an error and keep the input.
-// If valid, create a movie with a unique ID.
-// Set watched to false.
-// Add the movie to the array.
-// Reset the filter to "all".
-// Save the updated array to Local Storage.
-// Render the updated movie list.
-// Clear the input and display a success message.
+            movies = data;
+        }
+    } catch (error) {
+        movies = [];
+        showFeedback("Saved movies could not be loaded.", "error");
+    }
+}
 
+// Update filter buttons
+function updateFilters() {
+    filterButtons.forEach(button => {
+        const isActive = button.dataset.filter === currentFilter;
 
-// 5. F2 - CHANGE WATCHED STATUS
-// Listen for checkbox changes using event delegation.
-// Identify the movie using its unique ID.
-// Update its watched property.
-// Update the checkbox and status label.
-// Save changes to Local Storage.
-// Render the list using the current filter.
-// Display a confirmation message.
+        button.classList.toggle("active", isActive);
+        button.setAttribute("aria-pressed", String(isActive));
+    });
+}
 
+// Display movies
+function renderMovies() {
+    movieList.innerHTML = "";
 
-// 6. F3 - FILTER MOVIES
-// Listen for clicks on the filter buttons.
-// Update the current filter.
-// If "all", display every movie.
-// If "to watch", display unwatched movies.
-// If "watched", display watched movies.
-// Update the active filter button.
-// Render the filtered movie list.
-// Display an appropriate message if no movies match.
+    let filteredMovies = movies;
 
+    if (currentFilter === "to-watch") {
+        filteredMovies = movies.filter(movie => !movie.watched);
+    } else if (currentFilter === "watched") {
+        filteredMovies = movies.filter(movie => movie.watched);
+    }
 
-// 7. F4 - REMOVE A MOVIE
-// Listen for Remove button clicks using event delegation.
-// Identify the movie using its unique ID.
-// Remove the selected movie from the array.
-// Save the updated array to Local Storage.
-// Render the updated movie list.
-// Display a success message.
+    filteredMovies.forEach(movie => {
+        const item = document.createElement("li");
+        item.className = "movie-item";
+        item.dataset.id = movie.id;
 
+        const info = document.createElement("div");
+        info.className = "movie-info";
 
-// 8. CLEAR THE MOVIE LIST
-// Listen for clicks on the Clear List button.
-// Open the confirmation dialog.
-// If Cancel is clicked, close the dialog.
-// If Confirm is clicked, empty the movie array.
-// Remove the application's saved movie data.
-// Close the confirmation dialog.
-// Render the empty state.
-// Disable the Clear List button.
-// Display a confirmation message.
+        const title = document.createElement("h3");
+        title.textContent = movie.title;
 
+        const status = document.createElement("span");
+        status.className = movie.watched
+            ? "status watched"
+            : "status to-watch";
 
-// 9. RENDER MOVIES
-// Create a function to display the movie collection.
-// Clear the existing movie list.
-// Apply the current filter.
-// Create HTML elements for each matching movie.
-// Display the movie title using textContent.
-// Add the watched checkbox and status label.
-// Add the Remove button.
-// Assign the movie ID to its controls.
-// Display the empty state when necessary.
+        status.textContent = movie.watched
+            ? "Watched"
+            : "To Watch";
 
+        info.append(title, status);
 
-// 10. LOCAL STORAGE
-// Create a function to save movies.
-// Convert the movie array to JSON.
-// Store the JSON using the application storage key.
-// Create a function to restore saved movies.
-// Handle storage errors and display a warning.
+        const actions = document.createElement("div");
+        actions.className = "movie-actions";
 
+        const label = document.createElement("label");
 
-// 11. INTERFACE FEEDBACK
-// Create functions to display success messages.
-// Create functions to display error messages.
-// Hide previous messages when appropriate.
-// Display general and filter-specific empty states.
-// Update the Clear List button availability.
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.className = "watched-checkbox";
+        checkbox.checked = movie.watched;
+        checkbox.setAttribute("aria-label", `Mark ${movie.title} as watched`);
 
+        label.append(checkbox, " Watched");
 
-// 12. FINAL TESTING
-// Test adding valid and invalid movie titles.
-// Test duplicate movie titles.
-// Test changing watched status.
-// Test all three filters.
-// Test removing individual movies.
-// Test cancelling and confirming Clear List.
-// Refresh the page to verify Local Storage.
-// Test desktop and mobile layouts.
-// Test keyboard navigation and accessibility.
-// Check the browser console for errors.
+        const removeButton = document.createElement("button");
+        removeButton.type = "button";
+        removeButton.className = "remove-btn";
+        removeButton.textContent = "Remove";
+        removeButton.setAttribute("aria-label", `Remove ${movie.title}`);
 
-// No external API is required.
+        actions.append(label, removeButton);
+        item.append(info, actions);
+        movieList.appendChild(item);
+    });
 
-// End of Milestone 3 JavaScript implementation plan.
+    // Empty states
+    emptyMessage.hidden = filteredMovies.length !== 0;
+
+    if (movies.length === 0) {
+        emptyMessage.textContent = "No movies yet. Add your first movie!";
+    } else if (currentFilter === "watched") {
+        emptyMessage.textContent = "No watched movies yet.";
+    } else if (currentFilter === "to-watch") {
+        emptyMessage.textContent = "No movies to watch.";
+    }
+
+    clearButton.disabled = movies.length === 0;
+
+    updateFilters();
+}
+
+// F1: Add a movie
+function addMovie(event) {
+    event.preventDefault();
+
+    const title = movieTitle.value.trim();
+
+    movieTitle.removeAttribute("aria-invalid");
+
+    if (title === "") {
+        showFeedback("Please enter a movie title.", "error");
+        movieTitle.setAttribute("aria-invalid", "true");
+        movieTitle.focus();
+        return;
+    }
+
+    const duplicate = movies.some(movie =>
+        movie.title.toLowerCase() === title.toLowerCase()
+    );
+
+    if (duplicate) {
+        showFeedback("This movie is already on your list.", "error");
+        movieTitle.setAttribute("aria-invalid", "true");
+        movieTitle.focus();
+        return;
+    }
+
+    const newMovie = {
+        id: crypto.randomUUID(),
+        title: title,
+        watched: false
+    };
+
+    movies.push(newMovie);
+    currentFilter = "all";
+
+    renderMovies();
+
+    movieForm.reset();
+    movieTitle.focus();
+
+    if (saveMovies()) {
+        showFeedback("Movie added successfully.");
+    }
+}
+
+// F2: Change watched status
+function changeWatchedStatus(event) {
+    if (!event.target.matches(".watched-checkbox")) {
+        return;
+    }
+
+    const item = event.target.closest(".movie-item");
+    const movie = movies.find(movie => movie.id === item.dataset.id);
+
+    if (movie) {
+        movie.watched = event.target.checked;
+
+        renderMovies();
+
+        const updatedItem = Array.from(movieList.children).find(
+            element => element.dataset.id === movie.id
+        );
+
+        if (updatedItem) {
+            updatedItem.querySelector(".watched-checkbox").focus();
+        } else {
+            document.querySelector(".filter-btn.active").focus();
+        }
+
+        if (saveMovies()) {
+            showFeedback("Movie status updated.");
+        }
+    }
+}
+
+// F3: Filter movies
+function filterMovies(event) {
+    currentFilter = event.currentTarget.dataset.filter;
+    feedback.textContent = "";
+    renderMovies();
+}
+
+// F4: Remove a movie
+function removeMovie(event) {
+    if (!event.target.matches(".remove-btn")) {
+        return;
+    }
+
+    const item = event.target.closest(".movie-item");
+    const movieId = item.dataset.id;
+
+    movies = movies.filter(movie => movie.id !== movieId);
+
+    renderMovies();
+    document.querySelector(".filter-btn.active").focus();
+
+    if (saveMovies()) {
+        showFeedback("Movie removed successfully.");
+    }
+}
+
+// Clear all movies
+function clearMovies() {
+    try {
+        localStorage.removeItem(storageKey);
+
+        movies = [];
+        currentFilter = "all";
+
+        confirmDialog.close();
+        renderMovies();
+        movieTitle.focus();
+
+        showFeedback("Your watchlist has been cleared.");
+    } catch (error) {
+        confirmDialog.close();
+        showFeedback("Your saved data could not be cleared.", "error");
+    }
+}
+
+// Event listeners
+movieForm.noValidate = true;
+
+movieForm.addEventListener("submit", addMovie);
+
+movieTitle.addEventListener("input", () => {
+    movieTitle.removeAttribute("aria-invalid");
+    feedback.textContent = "";
+});
+
+movieList.addEventListener("change", changeWatchedStatus);
+movieList.addEventListener("click", removeMovie);
+
+filterButtons.forEach(button => {
+    button.addEventListener("click", filterMovies);
+});
+
+clearButton.addEventListener("click", () => {
+    confirmDialog.showModal();
+    cancelButton.focus();
+});
+
+cancelButton.addEventListener("click", () => {
+    confirmDialog.close();
+});
+
+confirmButton.addEventListener("click", clearMovies);
+
+// Initialize application
+loadMovies();
+renderMovies();

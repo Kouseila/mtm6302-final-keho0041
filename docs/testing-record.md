@@ -47,3 +47,44 @@ narrow and wide screen layouts.
 - Verify that clearing data preserves unrelated storage keys.
 - Retest the published GitHub Pages website.
 - Record final client feedback.
+
+## Published Website Testing
+
+Date: December 14, 2026
+
+Issue: The published website displayed the old
+prototype and the buttons were not working.
+
+Solution: Updated the JavaScript file reference
+in index.html to script.js?v=2 to force the
+browser to load the latest version.
+
+Retest: The published website functionality
+worked after the update.
+
+Outcome: Pass.
+
+## Final Acceptance Testing
+
+Date: December 14, 2026
+
+ Starting Conditions  Action  Expected Result  Actual Result  Outcome 
+
+| Empty list | Add a long movie title | Layout remains responsive | Layout fits correctly | Pass |
+| Movie exists | Change watched status repeatedly | Status updates correctly | Status updated | Pass |
+| Saved movie | Refresh website | Final status is restored | Status restored | Pass |
+| Multiple movies | Test filters and Remove | Correct list displayed | Features worked | Pass |
+| Saved movies | Cancel and confirm Clear List | Correct confirmation behaviour | Worked correctly | Pass |
+| Unrelated storage key exists | Clear watchlist | Other storage key remains | Test key preserved | Pass |
+
+## Final Testing Conclusion
+
+All recorded functional and acceptance tests passed.
+The published application works correctly on desktop
+and mobile screen sizes.
+
+Local Storage saves and restores movie data without
+affecting unrelated storage keys.
+
+The client was invited to test the completed
+application. Final feedback is pending.

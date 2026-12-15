@@ -40,4 +40,20 @@ My Movie Watchlist prototype. I explained that the
 responsive interface was completed and asked for
 feedback about the design.
 
+
+
+## Final Project - Client Feedback
+
+Date: December 14, 2026
+
+I contacted my client by email and shared the
+link to the completed My Movie Watchlist
+application.
+
+I asked her to test the application and provide
+feedback about its design and functionality.
+
 Response: Pending.
+
+I also completed independent functional testing
+and fixed a deployment issue on GitHub Pages.
